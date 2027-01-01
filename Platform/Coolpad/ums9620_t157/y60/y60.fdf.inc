@@ -2,7 +2,7 @@
 
 // ACPI Tables
 FILE FREEFORM = 7E374E25-8E01-4FEE-87F2-390C23C606CD {
-  SECTION RAW = Silicon/Spreadtrum/ums9620_t157/AcpiTables/DSDT/DSDT.aml
+  SECTION RAW = Platform/Coolpad/ums9620_t157/AcpiTables/y60/DSDT.aml
   SECTION RAW = Silicon/Spreadtrum/ums9620_t157/AcpiTables/BuiltIn/CSRT.aml
   SECTION RAW = Silicon/Spreadtrum/ums9620_t157/AcpiTables/BuiltIn/DBG2.aml
   SECTION RAW = Silicon/Spreadtrum/ums9620_t157/AcpiTables/BuiltIn/FACS.aml
