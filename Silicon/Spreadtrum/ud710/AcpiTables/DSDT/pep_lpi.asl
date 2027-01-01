@@ -1,4 +1,6 @@
-// UMS512 CPU topology + LPI: 6x Cortex-A55 (CL00) + 2x Cortex-A75 (CL01)
+// UD710: only advertise WFI as enabled until the PSCI suspend IDs are verified.
+// Neither two-state cluster has a third state, and SYSM has no _LPI.
+// Keep state indices stable but disable C3/D4 and clear their parent links.
 
 Device (SYSM)
 {
@@ -26,7 +28,7 @@ Device (SYSM)
             },
             Package ()
             {
-                6400, 900, One, Zero, Zero, 0x03, 0x40,
+                6400, 900, Zero, Zero, Zero, Zero, 0x40,
                 ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                 ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                 "L2_A55.D4"
@@ -62,7 +64,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -100,7 +102,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -137,7 +139,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -174,7 +176,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -211,7 +213,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -248,7 +250,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    450, 300, One, One, Zero, 0x03,
+                    450, 300, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -279,7 +281,7 @@ Device (SYSM)
             },
             Package ()
             {
-                6000, 1200, One, Zero, Zero, 0x03, 0x40,
+                6000, 1200, Zero, Zero, Zero, Zero, 0x40,
                 ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                 ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                 "L2_A75.D4"
@@ -315,7 +317,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    7000, 90, One, One, Zero, 0x03,
+                    7000, 90, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -353,7 +355,7 @@ Device (SYSM)
                 },
                 Package ()
                 {
-                    7000, 90, One, One, Zero, 0x03,
+                    7000, 90, Zero, One, Zero, Zero,
                     ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x40000003, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
