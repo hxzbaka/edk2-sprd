@@ -4,7 +4,7 @@
 Device (SYSM)
 {
     Name (_HID, "ACPI0010")
-    Name (_UID, Zero)
+    Name (_UID, 0xFF)  // Distinct from both ACPI0010 cluster IDs.
 
     Device (CL00)
     {
@@ -26,6 +26,7 @@ Device (SYSM)
         Device (CPU7) { Name (_HID, "ACPI0007") Name (_UID, 7) Method (_LPI, 0, NotSerialized) { Return (A75L) } Method (_STA, 0, NotSerialized) { Return (0x0F) } }
     }
 
+    // Enable WFI only. Keep core power-down disabled during SMP bring-up.
     // The FFixedHW address is the PSCI power-state parameter. 0xffffffff
     // selects WFI; 0x00010000 is the only power-down state in t610w.dts.
     Name (A55L, Package ()
@@ -33,7 +34,7 @@ Device (SYSM)
         Zero, Zero, 2,
         Package ()
         {
-            Zero, Zero, Zero, Zero, Zero, Zero,
+            Zero, Zero, One, Zero, Zero, Zero,
             ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x00000000FFFFFFFF, 3) },
             ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
             ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
@@ -54,7 +55,7 @@ Device (SYSM)
         Zero, Zero, 2,
         Package ()
         {
-            Zero, Zero, Zero, Zero, Zero, Zero,
+            Zero, Zero, One, Zero, Zero, Zero,
             ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0x00000000FFFFFFFF, 3) },
             ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
             ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },

@@ -1,3 +1,5 @@
+// A processor-level _LPI entry must be a register, not a parent-state value.
+// Use Arm FFH WFI until PSCI core power-down and resume are validated.
 Device (SYSM)
 {
     Name (_HID, "ACPI0010")
@@ -21,11 +23,11 @@ Device (SYSM)
                 Zero, Zero, One,
                 Package ()
                 {
-                    0x09C4, 0x01F4, One, Zero, Zero, Zero,
-                    0x0000000000010000,
+                    Zero, Zero, One, Zero, Zero, Zero,
+                    ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0xFFFFFFFF, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
-                    "UWS6152.A55.PSCI"
+                    "UWS6152.A55.WFI"
                 }
             })
         }
@@ -43,11 +45,11 @@ Device (SYSM)
                 Zero, Zero, One,
                 Package ()
                 {
-                    0x09C4, 0x01F4, One, Zero, Zero, Zero,
-                    0x0000000000010000,
+                    Zero, Zero, One, Zero, Zero, Zero,
+                    ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0xFFFFFFFF, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
-                    "UWS6152.A55.PSCI"
+                    "UWS6152.A55.WFI"
                 }
             })
         }
@@ -65,11 +67,11 @@ Device (SYSM)
                 Zero, Zero, One,
                 Package ()
                 {
-                    0x09C4, 0x01F4, One, Zero, Zero, Zero,
-                    0x0000000000010000,
+                    Zero, Zero, One, Zero, Zero, Zero,
+                    ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0xFFFFFFFF, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
-                    "UWS6152.A55.PSCI"
+                    "UWS6152.A55.WFI"
                 }
             })
         }
@@ -93,11 +95,11 @@ Device (SYSM)
                 Zero, Zero, One,
                 Package ()
                 {
-                    0x2710, 0x0FA0, One, Zero, Zero, Zero,
-                    0x0000000000010000,
+                    Zero, Zero, One, Zero, Zero, Zero,
+                    ResourceTemplate () { Register (FFixedHW, 0x20, 0, 0xFFFFFFFF, 3) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
                     ResourceTemplate () { Register (SystemMemory, 0, 0, 0, 0) },
-                    "UWS6152.A75.PSCI"
+                    "UWS6152.A75.WFI"
                 }
             })
         }
